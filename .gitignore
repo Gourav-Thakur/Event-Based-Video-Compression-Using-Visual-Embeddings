@@ -1,0 +1,11 @@
+venv
+__pycache__
+*.pyc
+*.pc
+frames
+embeddings
+clusters
+videos
+data.json
+.DS_Store
+index.html

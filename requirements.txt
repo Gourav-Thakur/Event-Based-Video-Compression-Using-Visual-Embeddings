@@ -1,0 +1,8 @@
+opencv-python
+av
+pillow
+torch
+transformers
+numpy
+scikit-learn
+umap-learn

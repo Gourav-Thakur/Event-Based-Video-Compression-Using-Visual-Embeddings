@@ -6,3 +6,5 @@ transformers
 numpy
 scikit-learn
 umap-learn
+fastapi
+uvicorn

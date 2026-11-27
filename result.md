@@ -16,25 +16,25 @@ This pipeline extracts keyframes from videos by grouping visually and temporally
 ### 1. 2D Embedding Visualization
 Interactive 2D scatter plot (`kitchen` video, `facebook_dinov2-base`, `t-SNE`, `eps=1.5`, `min_samples=2`). Points are coloured by temporally unwrapped cluster, connected chronologically with dotted lines, and clickable to inspect the corresponding frame (`frame_0049` shown on the right).
 
-![2D Embedding Visualization](result%20images/Vis_2d.png)
+![2D Embedding Visualization](result_images/Vis_2d.png)
 
 ---
 
 ### 2. 3D Embedding Visualization (with Frame # as Z-Axis)
 Adding **Frame #** as the 3rd dimension separates recurring or visually similar scenes along the timeline, making scene transitions and cluster duration easy to see.
 
-![3D Embedding Visualization](result%20images/Vis_3d.png)
+![3D Embedding Visualization](result_images/Vis_3d.png)
 
 ---
 
 ### 3. Example Cluster Grid
 Frames grouped into a single cluster (`frame_0046`–`frame_0050` from the `wild` video) showing consistent visual content within the segment.
 
-![Example Cluster Grid](result%20images/Example_cluster.jpg)
+![Example Cluster Grid](result_images/Example_cluster.jpg)
 
 ---
 
 ### 4. Extracted Video Keyframes
 One centroid-closest keyframe per cluster (`c0` through `c31`), summarizing the entire `wild` video into a compact visual storyboard.
 
-![Video Keyframes Grid](result%20images/Video_keyframes.jpg)
+![Video Keyframes Grid](result_images/Video_keyframes.jpg)

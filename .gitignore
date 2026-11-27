@@ -9,3 +9,5 @@ videos
 data.json
 .DS_Store
 index.html
+cluster_grids
+keyframe_grids

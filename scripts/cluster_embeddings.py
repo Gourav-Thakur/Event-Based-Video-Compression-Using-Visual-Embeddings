@@ -5,6 +5,29 @@ import numpy as np
 from sklearn.cluster import DBSCAN
 
 
+def temporal_unwrap(embeddings, cluster_labels):
+    """Unwraps cluster labels chronologically so each contiguous cluster segment gets a unique ID."""
+    if len(cluster_labels) == 0:
+        return []
+
+    unwrapped_labels = []
+    new_cluster_id = 0
+    previous_cluster = cluster_labels[0]
+
+    unwrapped_labels.append(new_cluster_id)
+
+    for i in range(1, len(cluster_labels)):
+        current_cluster = cluster_labels[i]
+
+        if current_cluster != previous_cluster:
+            new_cluster_id = new_cluster_id + 1
+
+        unwrapped_labels.append(new_cluster_id)
+        previous_cluster = current_cluster
+
+    return unwrapped_labels
+
+
 def cluster_reduced(
     reduced_dir: str = "./embeddings/reduced",
     output_dir: str = "./embeddings/clusters",
@@ -39,10 +62,10 @@ def cluster_reduced(
 
         db = DBSCAN(eps=eps, min_samples=min_samples)
         labels = db.fit_predict(data)
+        labels = temporal_unwrap(data, labels)
 
-        n_clusters = len(set(labels)) - (1 if -1 in labels else 0)
-        n_noise = int(np.sum(labels == -1))
-        print(f"{key}: {n_clusters} clusters, {n_noise} noise points")
+        n_clusters = len(set(labels))
+        print(f"{key}: {n_clusters} temporally unwrapped clusters")
 
         # Save one .npy per frame with its cluster label
         for frame_name, label in zip(names, labels):
